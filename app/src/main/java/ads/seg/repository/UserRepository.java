@@ -1,4 +1,4 @@
-package ads.seg.Repository;
+package ads.seg.repository;
 
 public class UserRepository {
 

@@ -1,4 +1,4 @@
-package ads.seg;
+package ads.seg.util;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
 import java.nio.charset.CharacterCodingException;
