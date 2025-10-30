@@ -1,7 +1,66 @@
 package ads.seg.services;
 
+import ads.seg.User;
+import ads.seg.exception.InvalidLoginException;
+import ads.seg.exception.InvalidPasswordException;
+import ads.seg.exception.UserAlreadyExistsException;
+import ads.seg.exception.UserNotFoundException;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 public class UserService {
-    //TODO register
-    //TODO updatePassword
-    //TODO authenticate
+    //TODO usar PasswordHashing
+
+    private List<User> users;
+
+    public UserService() {
+        users = new ArrayList<>();
+    }
+
+    public boolean register(String login, char[] password){
+        for (User u : users){
+            if (u.getUsername().equals(login)){
+                Arrays.fill(password, '0');
+                throw new UserAlreadyExistsException(login);
+            }
+        }
+        User newUser = new User(login,password);
+        users.add(newUser);
+        Arrays.fill(password, '0');
+        return true;
+    }
+
+    public boolean updatePassword(String login, char[] newPassword, char[] oldPassword){
+        for (User u : users){
+            if (u.getUsername().equals(login)){
+               if (Arrays.equals(u.getPassword(), oldPassword)){
+                   u.setPassword(newPassword);
+                   Arrays.fill(newPassword, '0');
+                   Arrays.fill(oldPassword, '0');
+                   return true;
+               }else{
+                   Arrays.fill(newPassword, '0');
+                   Arrays.fill(oldPassword, '0');
+                   throw new InvalidPasswordException();
+               }
+            }
+        }
+        throw new UserNotFoundException(login);
+
+    }
+
+    public boolean authenticate(String login, char[] password){
+        for (User u : users){
+            if (u.getUsername().equals(login)){
+                if (Arrays.equals(u.getPassword(), password)){
+                    Arrays.fill(password, '0');
+                    return true;
+                }else throw new InvalidLoginException();
+            }
+        }
+        Arrays.fill(password, '0');
+        throw new InvalidLoginException();
+    }
 }
