@@ -1,6 +1,7 @@
 package ads.seg.repository;
 
 import ads.seg.User;
+import ads.seg.exception.UserAlreadyExistsException;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -14,14 +15,26 @@ public class PlainTextMemory implements UserRepository{
 
     public PlainTextMemory(String fileName){
         this.file = new File(fileName+".txt");
+        try {
+            if (!file.exists()) {
+                file.createNewFile(); // cria o arquivo vazio se não existir
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+
+
+        }
     }
     @Override
     public void save(User user) {
         ArrayList<User> users = readFile();
+        for (User u : users) {
+            if (u.getUsername().equals(user.getUsername())) {
+                throw new UserAlreadyExistsException(user.getUsername());
+            }
+        }
         users.add(user);
         writeFile(users);
-
-
     }
 
     private void writeFile(ArrayList<User> users) {
