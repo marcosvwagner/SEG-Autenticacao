@@ -1,5 +1,7 @@
 package ads.seg.repository;
 
-public class UserRepository {
-
+public interface UserRepository {
+    //TODO save
+    //TODO update
+    //TODO findByLogin
 }

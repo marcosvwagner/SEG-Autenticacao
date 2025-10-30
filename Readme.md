@@ -1,40 +1,39 @@
-
 ```mermaid
+classDiagram
 App --> UserService
+App --> UserRepository
 
-     App --> UserRepository
+    UserService --o User
+    UserService ..|> PasswordHashing
 
-     UserService --o User
+    UserRepository --> User
 
-     UserService ..|> PasswordHashing
+    BancoDados --|> UserRepository
+    ArquivosTexto --|> UserRepository
+    Memoria --|> UserRepository
 
-     UserRepository --> User
-
-
-     BancoDados --|> UserRepository
-     ArquivosTexto --|> UserRepository
-     Memoria --|> UserRepository
-
-
-
-    class App{
-
-    }
- 
-
-    class User{
+    class App {
     }
 
-    class UserService{
+    class User {
     }
 
-    class UserRepository
-    <<Interface>> UserRepository
-     
-    class PasswordHashing{
+    class UserService {
+    }
 
+    class UserRepository {
+    }
+    <<interface>> UserRepository
+
+    class PasswordHashing {
+    }
+
+    class BancoDados {
+    }
+
+    class ArquivosTexto {
+    }
+
+    class Memoria {
     }
 ```
-    
-
-
