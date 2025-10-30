@@ -1,7 +1,12 @@
 package ads.seg.repository;
 
+import ads.seg.User;
+
 public interface UserRepository {
-    //TODO save
-    //TODO update
-    //TODO findByLogin
+
+    void save(User user);
+
+    void update(User user);
+
+    User findByLogin(String login);
 }
