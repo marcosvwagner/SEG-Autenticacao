@@ -16,22 +16,18 @@ public class UserService {
     //TODO usar PasswordHashing
     private UserRepository userRepository;
 
-    private List<User> users;
 
     public UserService(UserRepository userRepository) {
-        this.users = new ArrayList<>();
         this.userRepository = userRepository;
     }
 
     public boolean register(String login, char[] password){
-        for (User u : users){
-            if (u.getUsername().equals(login)){
-                Arrays.fill(password, '0');
-                throw new UserAlreadyExistsException(login);
-            }
+        if (userRepository.findByLogin(login) != null){
+            Arrays.fill(password, '0');
+            throw new UserAlreadyExistsException(login);
         }
+
         User newUser = new User(login,password);
-        users.add(newUser);
         userRepository.save(newUser);
         Arrays.fill(password, '0');
         return true;
