@@ -27,7 +27,7 @@ public class UserService {
             throw new UserAlreadyExistsException(login);
         }
 
-        User newUser = new User(login,password);
+        User newUser = new User(login,password.clone());
         userRepository.save(newUser);
         Arrays.fill(password, '0');
         return true;
@@ -43,7 +43,7 @@ public class UserService {
         }
 
         if (Arrays.equals(u.getPassword(), oldPassword)) {
-            u.setPassword(newPassword);
+            u.setPassword(newPassword.clone());
             userRepository.update(u);
             Arrays.fill(newPassword, '0');
             Arrays.fill(oldPassword, '0');
