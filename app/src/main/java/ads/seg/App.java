@@ -4,6 +4,7 @@ import ads.seg.exception.InvalidLoginException;
 import ads.seg.exception.InvalidPasswordException;
 import ads.seg.exception.UserAlreadyExistsException;
 import ads.seg.exception.UserNotFoundException;
+import ads.seg.repository.InMemoryRepository;
 import ads.seg.repository.PlainTextMemory;
 import ads.seg.repository.UserRepository;
 import ads.seg.services.UserService;
@@ -14,7 +15,11 @@ public class App {
 
     public static void main(String[] args) {
 
-        UserRepository repository = new PlainTextMemory("users");
+//          Escolha de qual tipo de repositorio
+
+//        UserRepository repository = new InMemoryRepository();
+        UserRepository repository = new PlainTextMemory("contas");
+
         UserService userService = new UserService(repository);
         Scanner sc = new Scanner(System.in);
 
