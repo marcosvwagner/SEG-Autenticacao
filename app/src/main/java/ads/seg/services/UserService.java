@@ -18,9 +18,9 @@ public class UserService {
 
     private List<User> users;
 
-    public UserService() {
-        users = new ArrayList<>();
-        userRepository = new PlainTextMemory("contas");
+    public UserService(UserRepository userRepository) {
+        this.users = new ArrayList<>();
+        this.userRepository = userRepository;
     }
 
     public boolean register(String login, char[] password){
