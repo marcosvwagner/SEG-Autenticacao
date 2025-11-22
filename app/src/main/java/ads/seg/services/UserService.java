@@ -38,22 +38,24 @@ public class UserService {
     }
 
     public boolean updatePassword(String login, char[] newPassword, char[] oldPassword){
-        for (User u : users){
-            if (u.getUsername().equals(login)){
-               if (Arrays.equals(u.getPassword(), oldPassword)){
-                   u.setPassword(newPassword);
-                   Arrays.fill(newPassword, '0');
-                   Arrays.fill(oldPassword, '0');
-                   return true;
-               }else{
-                   Arrays.fill(newPassword, '0');
-                   Arrays.fill(oldPassword, '0');
-                   throw new InvalidPasswordException();
-               }
-            }
-        }
-        throw new UserNotFoundException(login);
+        User u = userRepository.findByLogin(login);
 
+        if (u == null) {
+            Arrays.fill(newPassword, '0');
+            Arrays.fill(oldPassword, '0');
+            throw new UserNotFoundException(login);
+        }
+
+        if (Arrays.equals(u.getPassword(), oldPassword)) {
+            u.setPassword(newPassword);
+            userRepository.update(u);
+            Arrays.fill(newPassword, '0');
+            Arrays.fill(oldPassword, '0');
+            return true;
+        }
+        Arrays.fill(newPassword, '0');
+        Arrays.fill(oldPassword, '0');
+        throw new InvalidPasswordException();
     }
 
     public boolean authenticate(String login, char[] password){

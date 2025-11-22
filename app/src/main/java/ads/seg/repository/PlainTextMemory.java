@@ -65,7 +65,16 @@ public class PlainTextMemory implements UserRepository{
 
     @Override
     public void update(User user) {
-
+        ArrayList<User> users = readFile();
+        int index = 0;
+        for (User u : users){
+            if (u.getUsername().equals(user.getUsername())){
+                users.set(index,user);
+                writeFile(users);
+                return;
+            }
+            index++;
+        }
     }
 
     @Override
