@@ -70,6 +70,12 @@ public class PlainTextMemory implements UserRepository{
 
     @Override
     public User findByLogin(String login) {
+        ArrayList<User> users = readFile();
+        for (User u : users) {
+            if (u.getUsername().equals(login)) {
+                return u;
+            }
+        }
         return null;
     }
 }

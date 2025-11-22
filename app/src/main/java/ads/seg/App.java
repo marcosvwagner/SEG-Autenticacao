@@ -3,12 +3,29 @@
  */
 package ads.seg;
 
+import ads.seg.repository.PlainTextMemory;
+import ads.seg.services.UserService;
+
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        UserService userService = new UserService();
+        PlainTextMemory plainTextMemory = new PlainTextMemory("contas");
+
+        try {
+
+
+            if (userService.authenticate("juca","juca223".toCharArray())){
+                System.out.println("logado");
+            }
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+
+
+
     }
 }
