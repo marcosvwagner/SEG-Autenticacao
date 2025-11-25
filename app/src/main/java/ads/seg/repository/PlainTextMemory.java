@@ -6,6 +6,7 @@ import ads.seg.exception.UserAlreadyExistsException;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.List;
 
 public class PlainTextMemory implements UserRepository{
@@ -40,7 +41,8 @@ public class PlainTextMemory implements UserRepository{
     private void writeFile(ArrayList<User> users) {
         try (BufferedWriter  writer = new BufferedWriter(new FileWriter(file))) {
             for (User u : users){
-                writer.write(u.getUsername() + "/" + new String(u.getPassword()));
+                //Salva o Hash em Base64
+                writer.write(u.getUsername() + "/" + Base64.getEncoder().encodeToString(u.getPassword()));
                 writer.newLine();
             }
         } catch (IOException e) {
@@ -55,7 +57,7 @@ public class PlainTextMemory implements UserRepository{
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] spliLine = line.split("/", 2);
-                users.add(new User(spliLine[0], spliLine[1].toCharArray()));
+                users.add(new User(spliLine[0], Base64.getDecoder().decode(spliLine[1])));
             }
         } catch (IOException e) {
             System.err.println(e.getMessage());

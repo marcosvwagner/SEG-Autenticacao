@@ -7,6 +7,7 @@ import ads.seg.exception.UserAlreadyExistsException;
 import ads.seg.exception.UserNotFoundException;
 import ads.seg.repository.PlainTextMemory;
 import ads.seg.repository.UserRepository;
+import ads.seg.util.PasswordHasher;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,10 +16,12 @@ import java.util.List;
 public class UserService {
     //TODO usar PasswordHashing
     private UserRepository userRepository;
+    private PasswordHasher passwordHasher;
 
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PasswordHasher passwordHasher) {
         this.userRepository = userRepository;
+        this.passwordHasher = passwordHasher;
     }
 
     public boolean register(String login, char[] password){
@@ -27,7 +30,8 @@ public class UserService {
             throw new UserAlreadyExistsException(login);
         }
 
-        User newUser = new User(login,password.clone());
+
+        User newUser = new User(login,passwordHasher.hash(password));
         userRepository.save(newUser);
         Arrays.fill(password, '0');
         return true;
@@ -42,8 +46,8 @@ public class UserService {
             throw new UserNotFoundException(login);
         }
 
-        if (Arrays.equals(u.getPassword(), oldPassword)) {
-            u.setPassword(newPassword.clone());
+        if (passwordHasher.verify(oldPassword,u.getPassword())) {
+            u.setPassword(passwordHasher.hash(newPassword));
             userRepository.update(u);
             Arrays.fill(newPassword, '0');
             Arrays.fill(oldPassword, '0');
@@ -61,7 +65,7 @@ public class UserService {
             Arrays.fill(password, '0');
             throw new InvalidLoginException();
         }
-        if (Arrays.equals(u.getPassword(), password)) {
+        if (passwordHasher.verify(password,u.getPassword())) {
             Arrays.fill(password, '0');
             return true;
         } else {

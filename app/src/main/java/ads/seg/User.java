@@ -2,11 +2,18 @@ package ads.seg;
 
 public class User {
     private String username;
-    private char[] password;
+    private byte[] password;
+    private byte[] salt;
 
-    public User(String username, char[] password) {
+    public User(String username, byte[] password) {
         this.username = username;
         this.password = password;
+    }
+
+    public User(String username, byte[] password, byte[] salt) {
+        this.username = username;
+        this.password = password;
+        this.salt = salt;
     }
 
     public String getUsername() {
@@ -17,11 +24,11 @@ public class User {
         this.username = username;
     }
 
-    public char[] getPassword() {
+    public byte[] getPassword() {
         return password;
     }
 
-    public void setPassword(char[] password) {
+    public void setPassword(byte[] password) {
         this.password = password;
     }
 }
