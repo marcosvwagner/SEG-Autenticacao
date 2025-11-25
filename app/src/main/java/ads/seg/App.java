@@ -8,6 +8,10 @@ import ads.seg.repository.InMemoryRepository;
 import ads.seg.repository.PlainTextMemory;
 import ads.seg.repository.UserRepository;
 import ads.seg.services.UserService;
+import ads.seg.util.BCryptHasher;
+import ads.seg.util.MessageDigestHasher;
+import ads.seg.util.PBKDF2Hasher;
+import ads.seg.util.PasswordHasher;
 
 import java.util.Scanner;
 
@@ -20,8 +24,29 @@ public class App {
 //        UserRepository repository = new InMemoryRepository();
         UserRepository repository = new PlainTextMemory("contas");
 
-        UserService userService = new UserService(repository);
+        PasswordHasher passwordHasher;
+
         Scanner sc = new Scanner(System.in);
+
+        System.out.println("=== Choose the hash algorithm ===");
+        System.out.println("1 - BCrypt - Standard");
+        System.out.println("2 - PBKDF2");
+        System.out.println("3 - SHA-256");
+        System.out.print("Hash: ");
+
+        String option = sc.nextLine();
+
+        switch(option){
+            case "2":
+                passwordHasher = new PBKDF2Hasher("mysalt".getBytes());
+            case "3":
+                passwordHasher = new MessageDigestHasher("mysalt".getBytes());
+            default:
+                passwordHasher = new BCryptHasher();
+        }
+
+        UserService userService = new UserService(repository, passwordHasher);
+
 
         while (true) {
 
@@ -33,7 +58,7 @@ public class App {
             System.out.println("========================");
             System.out.print("Choose an option: ");
 
-            String option = sc.nextLine();
+            option = sc.nextLine();
 
             switch (option) {
 
