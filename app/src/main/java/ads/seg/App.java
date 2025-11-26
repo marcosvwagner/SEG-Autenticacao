@@ -13,6 +13,8 @@ import ads.seg.util.MessageDigestHasher;
 import ads.seg.util.PBKDF2Hasher;
 import ads.seg.util.PasswordHasher;
 
+import java.security.SecureRandom;
+import java.util.Random;
 import java.util.Scanner;
 
 public class App {
@@ -28,19 +30,24 @@ public class App {
 
         Scanner sc = new Scanner(System.in);
 
+        //Salt fixo por enquanto
+        String salt = "salt";
+
         System.out.println("=== Choose the hash algorithm ===");
         System.out.println("1 - BCrypt - Standard");
         System.out.println("2 - PBKDF2");
         System.out.println("3 - SHA-256");
         System.out.print("Hash: ");
 
+
+
         String option = sc.nextLine();
 
         switch(option){
             case "2":
-                passwordHasher = new PBKDF2Hasher("mysalt".getBytes());
+                passwordHasher = new PBKDF2Hasher(salt.getBytes());
             case "3":
-                passwordHasher = new MessageDigestHasher("mysalt".getBytes());
+                passwordHasher = new MessageDigestHasher(salt.getBytes());
             default:
                 passwordHasher = new BCryptHasher();
         }
