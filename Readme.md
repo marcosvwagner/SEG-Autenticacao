@@ -1,21 +1,16 @@
 ```mermaid
 classDiagram
-App --> UserService
-App --> UserRepository
 
-    UserService --o User
-    UserService ..|> PasswordHashing
+    App --> UserService
+    App --> UserRepository
+    App --> PasswordHash
 
-    UserRepository --> User
-
-    BancoDados --|> UserRepository
-    ArquivosTexto --|> UserRepository
-    Memoria --|> UserRepository
-
-    class App {
-    }
+    UserService --> User
+    UserService --> UserRepository
+    UserService --> PasswordHash
 
     class User {
+        
     }
 
     class UserService {
@@ -25,15 +20,28 @@ App --> UserRepository
     }
     <<interface>> UserRepository
 
-    class PasswordHashing {
+    class PasswordHash {
     }
+    <<abstract>> PasswordHash
 
-    class BancoDados {
+    class BCryptHasher {
     }
+    BCryptHasher --|> PasswordHash
 
-    class ArquivosTexto {
+    class PBKDF2Hasher {
     }
+    PBKDF2Hasher --|> PasswordHash
 
-    class Memoria {
+    class SHA256Hasher {
     }
+    SHA256Hasher --|> PasswordHash
+
+    class PlainTextMemory {
+    }
+    PlainTextMemory ..|> UserRepository
+
+    class InMemoryUserRepository {
+    }
+    InMemoryUserRepository ..|> UserRepository
+
 ```
